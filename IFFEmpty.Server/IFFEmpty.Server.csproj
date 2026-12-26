@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- IFFEmpty.Server: start project of IFFEmpty. Host of the IFF server (IFF.Server) and of the
+       WASM client IFFEmpty.Client; configuration (appsettings, certificate, ports). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <!-- Warnungen global unterdrücken -->
+	  <NoWarn>$(NoWarn);CS8602;CS8604;CS8600;CS8601;TS6385</NoWarn>
+    <DefineConstants>$(DefineConstants);IFCOMP</DefineConstants>
+    <!-- the Blazor framework assets (_framework/blazor.web.js): the Web SDK adds them only for projects with own
+         .razor files; the components of this host are in IFF.Server -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\IFFV2\IFF.Server\IFF.Server.csproj" />
+    <ProjectReference Include="..\IFFEmpty.Client\IFFEmpty.Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="wildcard_zertifikat.pfx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+</Project>

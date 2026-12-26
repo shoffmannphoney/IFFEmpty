@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- IFFEmpty.Client: WASM client of IFFEmpty. Startup (Program.cs: DI, game registration), the game specific UI
+       (EmptyGameUI, no map) and the static web assets served at the root path (wwwroot: fonts, title image, ...).
+       The general UI is IFF.Client (framework). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+    <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+	  <!-- Warnungen global unterdrücken -->
+	  <NoWarn>$(NoWarn);CS8602;CS8604;CS8600;CS8601;TS6385</NoWarn>
+    <DefineConstants>$(DefineConstants);IFCOMP</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="wwwroot\css_xy\**" />
+    <Content Remove="wwwroot\css_xy\**" />
+    <EmbeddedResource Remove="wwwroot\css_xy\**" />
+    <None Remove="wwwroot\css_xy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\JS\scripts.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\IFFV2\IFF.Client\IFF.Client.csproj" />
+    <ProjectReference Include="..\IFFEmpty.Game\IFFEmpty.Game.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\JS\" />
+  </ItemGroup>
+</Project>

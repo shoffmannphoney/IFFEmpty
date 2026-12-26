@@ -1,0 +1,27 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Pp]ublish/
+*.nupkg
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Secrets / certificates
+*.pfx
+*.p12
+*.pem
+*.key
+appsettings.*.local.json
+
+# OS
+Thumbs.db
+.DS_Store
